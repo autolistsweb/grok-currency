@@ -625,6 +625,7 @@ function considerEntries(s: DeskState) {
   }
 
   const ranked = candidates.sort((a, b) => b.score - a.score);
+  const best = ranked[0];
   const agree = best ? ranked.filter((c) => c.symbol === best.symbol && c.dir === best.dir && c.tf === best.tf).length : 0;
 
   for (const c of ranked.slice(0, 6)) {
