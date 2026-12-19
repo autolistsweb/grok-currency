@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Hive Controller",
+      "hasCanvas": false,
+      "bodyTextLen": 4127,
+      "bodyTextHash": "0c91edc2751e5bfac1ae05dcc651e082f132008ffb6da36c138415cb70467869",
+      "bodyTextPrefix": "Hive Controller Rehearsal tape Equity $10,745.06 Day $73.88 Open",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Hive Controller",
+      "hasCanvas": false,
+      "bodyTextLen": 4127,
+      "bodyTextHash": "0c91edc2751e5bfac1ae05dcc651e082f132008ffb6da36c138415cb70467869",
+      "bodyTextPrefix": "Hive Controller Rehearsal tape Equity $10,745.06 Day $73.88 Open",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-preview.json"
+}
