@@ -60,9 +60,9 @@ function feedLabel(feed: DeskState["feed"], link: LinkStatus | null) {
   if (feed !== "live") return "Rehearsal tape";
   const sources = link?.sources ?? [];
   const mt = sources.includes("mt4") || sources.includes("mt5");
-  if (sources.includes("ig") && mt) return "Live \u00b7 IG + MetaTrader";
-  if (sources.includes("ig")) return "Live \u00b7 IG";
-  if (mt) return "Live \u00b7 MetaTrader";
+  if (sources.includes("ig") && mt) return "Live · IG + MetaTrader";
+  if (sources.includes("ig")) return "Live · IG";
+  if (mt) return "Live · MetaTrader";
   return "Live quotes";
 }
 
@@ -236,7 +236,7 @@ export function Desk() {
           </div>
           <Metric label="Equity" value={money(eq)} />
           <Metric label="Day" value={money(day)} tone={day >= 0 ? "up" : "down"} />
-          <Metric label="Minimum" value={`\u00a3${LAW.dayTarget}`} />
+          <Metric label="Minimum" value={`£${LAW.dayTarget}`} />
           <Metric label="Open" value={money(openPnl)} tone={openPnl >= 0 ? "up" : "down"} />
           <Metric label="Positions" value={String(desk.positions.length)} />
           <Metric label="Drawdown" value={`${(dd * 100).toFixed(1)}%`} tone={dd >= 0.1 ? "down" : "flat"} />
@@ -389,10 +389,10 @@ export function Desk() {
             </p>
             <ul className="mt-3 grid gap-1 font-mono text-xs text-muted tabular-nums">
               <li>Stop and target come from that spider's picture</li>
-              <li>\u00a3200 book. One pattern stop risks 1%</li>
-              <li>\u00a3{LAW.dayTarget} is the day's minimum. Trading does not stop there</li>
+              <li>£200 book. One pattern stop risks 1%</li>
+              <li>£{LAW.dayTarget} is the day's minimum. Trading does not stop there</li>
               <li>Same spiders on every pair</li>
-              <li>London 08:00\u201316:30, Monday to Friday</li>
+              <li>London 08:00–16:30, Monday to Friday</li>
               <li>As many as the pounds can carry</li>
               <li>3% daily loss lock</li>
               <li>15% drawdown halt</li>
@@ -435,9 +435,9 @@ export function Desk() {
                 <span className="ml-2 font-mono text-xs text-muted">{desk.tf}</span>
               </h2>
               <p className="text-xs text-muted">
-                Spread {px(desk.focus, book.spread)} \u00b7 bar {desk.barClock}
-                {desk.feed === "live" ? " \u00b7 venue prices" : " \u00b7 rehearsal"}
-                {running ? "" : " \u00b7 tape held"}
+                Spread {px(desk.focus, book.spread)} · bar {desk.barClock}
+                {desk.feed === "live" ? " · venue prices" : " · rehearsal"}
+                {running ? "" : " · tape held"}
               </p>
             </div>
             <div className="flex gap-2">
@@ -451,14 +451,14 @@ export function Desk() {
                     (speed === n ? "border-accent bg-surface-2" : "border-line")
                   }
                 >
-                  {n}\u00d7
+                  {n}×
                 </button>
               ))}
             </div>
           </div>
           <CandleChart bars={bars} symbol={desk.focus} positions={desk.positions} />
           <p className="text-sm">
-            <span className="text-muted">On this picture \u00b7 </span>
+            <span className="text-muted">On this picture · </span>
             {picture ?? "No spider has a claim on this book yet."}
           </p>
           <div>
@@ -481,7 +481,7 @@ export function Desk() {
             {desk.ballot ? (
               <div className="mt-2">
                 <p className="text-xs text-muted">
-                  {desk.ballot.symbol} \u00b7 {desk.ballot.tf} \u00b7 bar {desk.ballot.at}
+                  {desk.ballot.symbol} · {desk.ballot.tf} · bar {desk.ballot.at}
                 </p>
                 <ul className="mt-2 grid gap-2">
                   {desk.ballot.rows.map((row, i) => (
@@ -502,7 +502,7 @@ export function Desk() {
                   <span className={line.tone === "take" ? "text-up" : line.tone === "halt" || line.tone === "block" ? "text-down" : "text-muted"}>
                     {line.symbol === "EA" ? "EA" : line.symbol}
                   </span>
-                  <span className="text-muted"> \u00b7 {line.text}</span>
+                  <span className="text-muted"> · {line.text}</span>
                 </li>
               ))}
             </ul>
@@ -514,7 +514,7 @@ export function Desk() {
         <div className="flex flex-wrap items-center gap-2 px-4 py-3">
           <h2 className="mr-auto text-sm font-medium">Spiders</h2>
           <span className="text-xs text-muted">
-            {desk.spiders.length} spiders \u00b7 {withRead} with a read
+            {desk.spiders.length} spiders · {withRead} with a read
           </span>
           <button
             type="button"
@@ -578,8 +578,8 @@ export function Desk() {
                     <div className="truncate text-xs text-muted">{sp.rule}</div>
                     <div className="truncate text-xs text-muted">
                       {sp.family === "smc" ? "SMC" : sp.family === "candle" ? "Candle" : sp.family === "momentum" ? "Momentum" : "Structure"}
-                      {last ? ` \u00b7 ${last.tf} ${last.dir === 0 ? "veto" : sideWord(last.dir)} ${last.confidence.toFixed(0)}` : " \u00b7 quiet"}
-                      {last?.taken ? " \u00b7 taken" : ""}
+                      {last ? ` · ${last.tf} ${last.dir === 0 ? "veto" : sideWord(last.dir)} ${last.confidence.toFixed(0)}` : " · quiet"}
+                      {last?.taken ? " · taken" : ""}
                     </div>
                   </div>
                   <div className="font-mono text-xs tabular-nums text-muted">fit {sp.weight.toFixed(2)}</div>
@@ -587,7 +587,7 @@ export function Desk() {
                     {sp.wins}-{sp.losses}
                   </div>
                   <div className={"font-mono text-xs tabular-nums " + (sp.pnl >= 0 ? "text-up" : "text-down")}>
-                    {sp.taken ? money(sp.pnl) : "\u2014"}
+                    {sp.taken ? money(sp.pnl) : "—"}
                   </div>
                 </div>
               );
@@ -610,13 +610,13 @@ function pictureOf(desk: DeskState): string | null {
   const pos = desk.positions.find((p) => p.symbol === desk.focus);
   if (pos) {
     const side = pos.dir > 0 ? "Buy" : "Sell";
-    return `${spiderName(desk, pos.spiderId)} \u00b7 ${side} \u00b7 ${pos.note}`;
+    return `${spiderName(desk, pos.spiderId)} · ${side} · ${pos.note}`;
   }
   if (desk.ballot && desk.ballot.symbol === desk.focus && desk.ballot.rows.length) {
     const row = desk.ballot.rows.find((r) => r.status === "taken" || r.status === "veto") ?? desk.ballot.rows[0];
     const sp = desk.spiders.find((s) => s.id === row.spiderId);
     const side = row.dir > 0 ? "Buy" : row.dir < 0 ? "Sell" : "Veto";
-    return `${sp?.name ?? row.spiderId} \u00b7 ${side} \u00b7 ${sp?.rule ?? row.why}`;
+    return `${sp?.name ?? row.spiderId} · ${side} · ${sp?.rule ?? row.why}`;
   }
   return null;
 }
@@ -659,7 +659,7 @@ function MeshList({ title, lines, empty }: { title: string; lines: MeshLine[]; e
             <li key={line.id} className="rounded-sm border border-line bg-surface px-3 py-2">
               <div className="flex items-baseline justify-between gap-2">
                 <span className="text-sm">
-                  {line.from} \u2192 {line.to}
+                  {line.from} → {line.to}
                 </span>
                 <span
                   className={
@@ -699,7 +699,7 @@ function BallotLine({ desk, row }: { desk: DeskState; row: BallotRow }) {
         <span className={"font-mono text-xs " + tone}>{row.status}</span>
       </div>
       <p className="text-xs text-muted">
-        {sideWord(row.dir)} \u00b7 score {row.score.toFixed(0)} \u00b7 {row.why}
+        {sideWord(row.dir)} · score {row.score.toFixed(0)} · {row.why}
       </p>
     </li>
   );
@@ -721,11 +721,11 @@ function PositionCard({ desk, position }: { desk: DeskState; position: Position 
           <span className={"font-mono text-sm tabular-nums " + (pnl >= 0 ? "text-up" : "text-down")}>{money(pnl)}</span>
         </div>
         <p className="mt-1 text-xs text-muted">
-          {spiderName(desk, position.spiderId)} \u00b7 {position.tf} \u00b7 scratch {money(position.riskUsd)}
+          {spiderName(desk, position.spiderId)} · {position.tf} · scratch {money(position.riskUsd)}
         </p>
         <p className="mt-1 font-mono text-xs tabular-nums text-muted">
-          Pattern starts {px(position.symbol, position.origin)} \u00b7 in {px(position.symbol, position.entry)} \u00b7 stop{" "}
-          {px(position.symbol, position.sl)} \u00b7 target {px(position.symbol, position.tp)}
+          Pattern starts {px(position.symbol, position.origin)} · in {px(position.symbol, position.entry)} · stop{" "}
+          {px(position.symbol, position.sl)} · target {px(position.symbol, position.tp)}
         </p>
         <p className="mt-1 text-xs text-muted">{position.note}</p>
       </div>
