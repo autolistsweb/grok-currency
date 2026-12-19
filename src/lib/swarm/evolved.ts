@@ -15,7 +15,7 @@ export const EVOLVED: {
   spiders: Record<string, EvolvedSpider>;
 } = {
   "asOf": "2026-12-19",
-  "blurb": "Currency pairs. Each spider uses the stop and target from its own picture. The book starts at \u00a3200. \u00a3100 is a minimum, not a stop.",
+  "blurb": "Currency pairs. Each spider uses the stop and target from its own picture. The book starts at £200. £100 is a minimum, not a stop.",
   "kept": 100,
   "samples": "1258 daily XAUUSD, 5017 London 5-minute XAUUSD",
   "spiders": {
