@@ -11,6 +11,7 @@ import { spawn, spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const PAIRS = new Set(["XAUUSD", "USOIL", "EURUSD", "GBPUSD", "USDJPY", "USDCHF", "AUDUSD", "USDCAD", "NZDUSD", "EURGBP", "EURJPY", "GBPJPY"]);
+const EA_PORT = 17840;
 const MT4_PORT = 17842;
 const here = path.dirname(fileURLToPath(import.meta.url));
 
