@@ -1,5 +1,7 @@
-/** Currency pairs. The pattern, not the market, decides the trade. */
+/** Gold, US oil, and currency pairs. The pattern, not the market, decides the trade. */
 export const PAIRS = [
+  "XAUUSD",
+  "USOIL",
   "EURUSD",
   "GBPUSD",
   "USDJPY",
