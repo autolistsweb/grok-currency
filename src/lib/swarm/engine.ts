@@ -177,6 +177,8 @@ export const SPECS: Record<
   SymbolId,
   { label: string; unit: string; anchor: number; spread: number; dec: number }
 > = {
+  XAUUSD: { label: "Gold", unit: "oz", anchor: 2650, spread: 0.3, dec: 2 },
+  USOIL: { label: "US Oil", unit: "bbl", anchor: 78, spread: 0.03, dec: 3 },
   EURUSD: { label: "Euro / Dollar", unit: "€", anchor: 1.085, spread: 0.00012, dec: 5 },
   GBPUSD: { label: "Sterling / Dollar", unit: "£", anchor: 1.27, spread: 0.00014, dec: 5 },
   USDJPY: { label: "Dollar / Yen", unit: "¥", anchor: 149.5, spread: 0.012, dec: 3 },
@@ -573,7 +575,7 @@ function considerEntries(s: DeskState) {
   const candidates: Candidate[] = [];
   let veto: { symbol: SymbolId; tf: Tf; note: string; spiderId: string; confidence: number } | null = null;
 
-  for (const symbol of PAIRS) {
+  for (const symbol of Object.keys(s.books) as SymbolId[]) {
     const book = s.books[symbol];
     for (const tf of closed) {
       const series = aggregate(book.bars, TF_N[tf], false);

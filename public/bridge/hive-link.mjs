@@ -10,7 +10,7 @@ import path from "node:path";
 import { spawn, spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
-const PAIRS = new Set(["EURUSD", "GBPUSD", "USDJPY", "USDCHF", "AUDUSD", "USDCAD", "NZDUSD", "EURGBP", "EURJPY", "GBPJPY"]);
+const PAIRS = new Set(["XAUUSD", "USOIL", "EURUSD", "GBPUSD", "USDJPY", "USDCHF", "AUDUSD", "USDCAD", "NZDUSD", "EURGBP", "EURJPY", "GBPJPY"]);
 const MT4_PORT = 17842;
 const here = path.dirname(fileURLToPath(import.meta.url));
 
@@ -201,8 +201,10 @@ function writeLinkIni(terminals, venues) {
 function canon(symbol) {
   const s = String(symbol || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
   if (!s) return "";
-  if (s.includes("XAU") || s === "GOLD") return "XAUUSD";
-  if (s.includes("OIL") || s === "WTI" || s === "XTIUSD" || s === "CL") return "USOil";
+  const bare = s.length > 6 && s.endsWith("M") ? s.slice(0, -1) : s;
+  if (bare.includes("XAU") || bare === "GOLD") return "XAUUSD";
+  if (bare.includes("OIL") || bare === "WTI" || bare === "XTIUSD" || bare === "CL") return "USOIL";
+  if (/^[A-Z]{6}$/.test(bare)) return bare;
   return "";
 }
 
@@ -442,7 +444,7 @@ function pollFiles() {
   for (const term of runtime.terminals) {
     const folder = term.kind === "mt4" ? "MQL4" : "MQL5";
     const file = path.join(term.dataPath, folder, "Files", "hive_quote.csv");
-    fresh.push(...readQuoteFile(file, term.kind).filter((tick) => PAIRS.has(String(tick.symbol || "").toUpperCase())));
+    fresh.push(...readQuoteFile(file, term.kind));
   }
   const rest = runtime.ticks.filter((t) => t.source === "ig");
   runtime.ticks = [...rest, ...fresh].slice(-12);

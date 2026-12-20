@@ -396,7 +396,7 @@ export function Desk() {
               <li>As many as the pounds can carry</li>
               <li>3% daily loss lock</li>
               <li>15% drawdown halt</li>
-              <li>Any currency pair. The pattern is the signal</li>
+              <li>XAUUSD, USOIL, and any currency pair. USD or GBP account</li>
             </ul>
           </div>
           <div className="flex flex-wrap gap-2">
