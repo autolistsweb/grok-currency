@@ -202,12 +202,22 @@ export function probeStatus(): Promise<LinkStatus | null> {
   return loopback<LinkStatus>("/status");
 }
 
+
+function tradableQuote(symbol: string): boolean {
+  const s = symbol.toUpperCase().replace(/[^A-Z0-9]/g, "");
+  const bare = s.length > 6 && s.endsWith("M") ? s.slice(0, -1) : s;
+  if (bare.includes("XAU") || bare === "GOLD" || bare === "XAUUSD") return true;
+  if (bare.includes("OIL") || bare === "WTI" || bare === "XTIUSD" || bare === "CL" || bare === "USOIL") return true;
+  if ((PAIRS as readonly string[]).includes(bare)) return true;
+  return /^[A-Z]{6}$/.test(bare);
+}
+
 export async function fetchQuotes(): Promise<LiveTick[]> {
   const body = await loopback<{ ticks: LiveTick[] }>("/quotes");
   if (!body || !Array.isArray(body.ticks)) return [];
   return body.ticks.filter(
     (t) =>
-      (PAIRS as readonly string[]).includes(t.symbol) &&
+      tradableQuote(t.symbol) &&
       Number.isFinite(t.bid) &&
       Number.isFinite(t.ask) &&
       t.ask >= t.bid &&
